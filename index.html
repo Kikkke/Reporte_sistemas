@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vortrag</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="menu-principal">
+      <nav class="navegacion">
+        <ul class="navegacion__lista">
+          <li class="navegacion__elemento"><a class="navegacion__enlace" href="index.html">INICIO</a></li>
+          <li class="navegacion__elemento"><a class="navegacion__enlace" href="practica.html">PRÁCTICA</a></li>
+          <li class="navegacion__elemento"><a class="navegacion__enlace" href="simulador.html">SIMULADOR</a></li>
+          <li class="navegacion__elemento"><a class="navegacion__enlace" href="sumador.html">SUMADOR</a></li>
+        </ul>
+      </nav>
+      <h1 class="encabezado__titulo">Práctica</h1>
+      <p class="encabezado__subtitulo">Aplicación de Sistemas Digitales</p>
+    </div>
+  </header>
+
+  <main class="contenido-principal">
+
+    <!-- SECCIÓN 1 -->
+    <section id="introduccion" class="seccion">
+      <div class="seccion__contenedor">
+        <h2 class="seccion__titulo">Introducción</h2>
+        <div class="seccion__imagen">
+          <img src="imgs/diagrama_alu.png" alt="">
+        </div>
+        <p class="seccion__texto">
+          Los circuitos sumadores son componentes fundamentales dentro 
+          de la electrónica digital. Su función principal es realizar operaciones 
+          de suma entre números binarios, que es el sistema numérico utilizado por 
+          computadoras y sistemas digitales.
+          <br>
+          Estos circuitos forman parte de la Unidad Aritmético Lógica (ALU), la cual 
+          es el núcleo de procesamiento en dispositivos electrónicos como computadoras, 
+          calculadoras y microcontroladores.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2 -->
+    <section id="sistema-binario" class="seccion seccion--alternada">
+      <div class="seccion__contenedor">
+        <h2 class="seccion__titulo">Sistema Binario</h2>
+        <p class="seccion__texto">
+          El sistema binario utiliza únicamente dos dígitos: 0 y 1. 
+          A diferencia del sistema decimal, donde se usan 10 dígitos, en binario todas 
+          las operaciones se simplifican a combinaciones de estos dos valores.
+        </p>
+        <div class="tabla-binaria">
+          <h3 class="tabla-binaria__titulo">Reglas básicas de la suma binaria</h3>
+          <table class="tabla-binaria__tabla">
+            <tbody>
+              <tr><td>0 + 0</td><td>=</td><td>0</td></tr>
+              <tr><td>0 + 1</td><td>=</td><td>1</td></tr>
+              <tr><td>1 + 0</td><td>=</td><td>1</td></tr>
+              <tr><td>1 + 1</td><td>=</td><td>10 (carry)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3 -->
+    <section id="acarreo" class="seccion">
+      <div class="seccion__contenedor">
+        <h2 class="seccion__titulo">Concepto de Acarreo (Carry)</h2>
+        <p class="seccion__texto">
+          El acarreo es un bit adicional que se genera cuando 
+          la suma de dos bits excede el valor máximo representable en un solo bit.
+        </p>
+        <div class="ejemplo-acarreo">
+          <p class="ejemplo-acarreo__expresion">1 + 1 = 10</p>
+          <ul class="ejemplo-acarreo__lista">
+            <li>0 → resultado (suma)</li>
+            <li>1 → acarreo</li>
+          </ul>
+        </div>
+        <p class="seccion__texto">
+          Este concepto es clave para entender los sumadores de varios bits.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4 -->
+    <section id="semisumador" class="seccion seccion--alternada">
+      <div class="seccion__contenedor">
+        <h2 class="seccion__titulo">Semisumador <span class="etiqueta">(Half Adder)</span></h2>
+        <div class="seccion__imagen">
+          <img src="imgs/half_adder.jpg" alt="" width=35%>
+        </div>
+        <p class="seccion__texto">
+          El semisumador es el circuito más básico para realizar una suma binaria.
+        </p>
+        <div class="tarjeta-circuito">
+          <div class="tarjeta-circuito__bloque">
+            <h3 class="tarjeta-circuito__subtitulo">Entradas</h3>
+            <ul class="tarjeta-circuito__lista">
+              <li>A</li>
+              <li>B</li>
+            </ul>
+          </div>
+          <div class="tarjeta-circuito__bloque">
+            <h3 class="tarjeta-circuito__subtitulo">Salidas</h3>
+            <ul class="tarjeta-circuito__lista">
+              <li>S (Suma)</li>
+              <li>Cs (Acarreo)</li>
+            </ul>
+          </div>
+          <div class="tarjeta-circuito__bloque">
+            <h3 class="tarjeta-circuito__subtitulo">Ecuaciones</h3>
+            <p class="tarjeta-circuito__ecuacion">S = A ⊕ B</p>
+            <p class="tarjeta-circuito__ecuacion">Cs = A · B</p>
+          </div>
+        </div>
+        <p class="seccion__texto">
+          <strong>Funcionamiento:</strong> No considera acarreo de entrada, por lo que su uso es limitado.
+        </p>
+        <p class="seccion__texto">
+          <strong>Aplicación:</strong> Bloque básico para sumadores más complejos.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5 -->
+    <section id="sumador-completo" class="seccion">
+      <div class="seccion__contenedor">
+        <h2 class="seccion__titulo">Sumador Completo <span class="etiqueta">(Full Adder)</span></h2>
+        <div class="seccion__imagen">
+         <img src="imgs/sumador_com.png" alt="">
+        </div>
+        <p class="seccion__texto">
+          El sumador completo incluye un tercer bit de entrada llamado acarreo de entrada (Ce).
+        </p>
+        <div class="tarjeta-circuito">
+          <div class="tarjeta-circuito__bloque">
+            <h3 class="tarjeta-circuito__subtitulo">Entradas</h3>
+            <ul class="tarjeta-circuito__lista">
+              <li>A</li>
+              <li>B</li>
+              <li>Ce (acarreo de entrada)</li>
+            </ul>
+          </div>
+          <div class="tarjeta-circuito__bloque">
+            <h3 class="tarjeta-circuito__subtitulo">Salidas</h3>
+            <ul class="tarjeta-circuito__lista">
+              <li>S (Suma)</li>
+              <li>Cs (acarreo de salida)</li>
+            </ul>
+          </div>
+          <div class="tarjeta-circuito__bloque">
+            <h3 class="tarjeta-circuito__subtitulo">Ecuaciones</h3>
+            <p class="tarjeta-circuito__ecuacion">S = A ⊕ B ⊕ Ce</p>
+            <p class="tarjeta-circuito__ecuacion">Cs = (A·B) + (A·Ce) + (B·Ce)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6 -->
+    <section id="sumador-paralelo" class="seccion seccion--alternada">
+      <div class="seccion__contenedor">
+        <h2 class="seccion__titulo">Sumador en Paralelo (n bits)</h2>
+        <div class="seccion__imagen">
+          <img src="imgs/sumador-c.png " alt="">
+        </div>
+        <p class="seccion__texto">
+          Para sumar números de varios bits, se conectan varios sumadores completos en serie.
+        </p>
+        <div class="ejemplo-nbits">
+          <h3 class="ejemplo-nbits__titulo">Ejemplo: sumador de 4 bits</h3>
+          <ul class="ejemplo-nbits__lista">
+            <li>1 semisumador</li>
+            <li>3 sumadores completos</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 7 -->
+    <section id="ventajas-desventajas" class="seccion">
+      <div class="seccion__contenedor">
+        <h2 class="seccion__titulo">Ventajas y Desventajas</h2>
+        <div class="comparacion">
+          <div class="comparacion__columna comparacion__columna--ventajas">
+            <h3 class="comparacion__subtitulo">Ventajas</h3>
+            <ul class="comparacion__lista">
+              <li>Operaciones aritméticas rápidas</li>
+              <li>Esenciales en sistemas digitales</li>
+              <li>Implementables en hardware programable</li>
+              <li>Escalables a más bits</li>
+            </ul>
+          </div>
+          <div class="comparacion__columna comparacion__columna--desventajas">
+            <h3 class="comparacion__subtitulo">Desventajas</h3>
+            <ul class="comparacion__lista">
+              <li>El acarreo puede generar retrasos (delay)</li>
+              <li>Propagación del acarreo afecta velocidad</li>
+              <li>Mayor cantidad de compuertas para más bits</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 8 -->
+    <section id="aplicaciones" class="seccion seccion--alternada">
+      <div class="seccion__contenedor">
+        <h2 class="seccion__titulo">Aplicaciones</h2>
+        <div class="cuadricula-aplicaciones">
+          <div class="aplicacion-tarjeta">Computadoras</div>
+          <div class="aplicacion-tarjeta">Calculadoras</div>
+          <div class="aplicacion-tarjeta">Microcontroladores</div>
+          <div class="aplicacion-tarjeta">Sistemas embebidos</div>
+          <div class="aplicacion-tarjeta">Procesamiento digital de señales</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie-pagina">
+    <p class="pie-pagina__texto">Electrónica Digital — Circuitos Sumadores</p>
+  </footer>
+
+</body>
+</html>
